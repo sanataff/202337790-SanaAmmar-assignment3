@@ -6,6 +6,7 @@ import {
   DrawablyList,
   DrawablyTextarea,
 } from 'drawably/react';
+import CollaborationArt from './CollaborationArt';
 import MaskedText from './MaskedText';
 import Reveal from './Reveal';
 
@@ -87,116 +88,125 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section contact">
-      <h2 className="contact__title">
-        <MaskedText>Let&rsquo;s work</MaskedText>
-        <MaskedText delay={90}>together.</MaskedText>
-      </h2>
+      <div className="contact__layout">
+        <div className="contact__pitch">
+          <h2 className="contact__title">
+            <MaskedText>Let&rsquo;s work</MaskedText>
+            <MaskedText delay={90}>together.</MaskedText>
+          </h2>
 
-      <Reveal className="contact__intro">
-        <p>Open to work and collaborations. Email is the fastest way to reach me.</p>
-      </Reveal>
-
-      {status === 'success' && (
-        <DrawablyAlert className="contact-alert" role="status" aria-live="polite">
-          <span data-tag>Sent</span>
-          <span>
-            Message sent — thank you! This demo form is front-end only, so nothing
-            actually left your browser.
-          </span>
-        </DrawablyAlert>
-      )}
-
-      <form className="contact-form" onSubmit={handleSubmit} noValidate>
-        <div className={`field ${errors.name ? 'field--error' : ''}`}>
-          <label htmlFor="name">Name</label>
-          <DrawablyInput
-            id="name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            value={values.name}
-            onChange={(event) => updateField('name', event.target.value)}
-            stroke={errors.name ? 'var(--danger)' : undefined}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'name-error' : undefined}
-          />
-          {errors.name && (
-            <p id="name-error" className="field__error" role="alert">
-              {errors.name}
-            </p>
-          )}
+          <Reveal className="contact__intro">
+            <p>Open to work and collaborations. Email is the fastest way to reach me.</p>
+          </Reveal>
         </div>
 
-        <div className={`field ${errors.email ? 'field--error' : ''}`}>
-          <label htmlFor="email">Email</label>
-          <DrawablyInput
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={values.email}
-            onChange={(event) => updateField('email', event.target.value)}
-            stroke={errors.email ? 'var(--danger)' : undefined}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'email-error' : undefined}
-          />
-          {errors.email && (
-            <p id="email-error" className="field__error" role="alert">
-              {errors.email}
-            </p>
-          )}
-        </div>
+        <aside className="contact__art">
+          <CollaborationArt />
+        </aside>
 
-        <div className={`field ${errors.message ? 'field--error' : ''}`}>
-          <label htmlFor="message">Message</label>
-          <DrawablyTextarea
-            id="message"
-            name="message"
-            rows={4}
-            value={values.message}
-            onChange={(event) => updateField('message', event.target.value)}
-            stroke={errors.message ? 'var(--danger)' : undefined}
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={errors.message ? 'message-error' : undefined}
-          />
-          {errors.message && (
-            <p id="message-error" className="field__error" role="alert">
-              {errors.message}
-            </p>
+        <div className="contact__body">
+          {status === 'success' && (
+            <DrawablyAlert className="contact-alert" role="status" aria-live="polite">
+              <span data-tag>Sent</span>
+              <span>
+                Message sent — thank you! This demo form is front-end only, so nothing
+                actually left your browser.
+              </span>
+            </DrawablyAlert>
           )}
-        </div>
 
-        <DrawablyButton
-          type="submit"
-          variant="solid"
-          state={status === 'sending' ? 'loading' : 'idle'}
-          disabled={status === 'sending'}
-        >
-          {status === 'sending' ? (
-            <>
-              <span className="spinner" aria-hidden="true" /> Sending…
-            </>
-          ) : (
-            'Send message'
-          )}
-        </DrawablyButton>
-      </form>
+          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className={`field ${errors.name ? 'field--error' : ''}`}>
+              <label htmlFor="name">Name</label>
+              <DrawablyInput
+                id="name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                value={values.name}
+                onChange={(event) => updateField('name', event.target.value)}
+                stroke={errors.name ? 'var(--danger)' : undefined}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+              />
+              {errors.name && (
+                <p id="name-error" className="field__error" role="alert">
+                  {errors.name}
+                </p>
+              )}
+            </div>
 
-      <DrawablyList className="contact-links" marker="dash">
-        {links.map((link) => (
-          <li key={link.label}>
-            <a
-              href={link.href}
-              target={link.href.startsWith('http') ? '_blank' : undefined}
-              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            <div className={`field ${errors.email ? 'field--error' : ''}`}>
+              <label htmlFor="email">Email</label>
+              <DrawablyInput
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={values.email}
+                onChange={(event) => updateField('email', event.target.value)}
+                stroke={errors.email ? 'var(--danger)' : undefined}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+              />
+              {errors.email && (
+                <p id="email-error" className="field__error" role="alert">
+                  {errors.email}
+                </p>
+              )}
+            </div>
+
+            <div className={`field ${errors.message ? 'field--error' : ''}`}>
+              <label htmlFor="message">Message</label>
+              <DrawablyTextarea
+                id="message"
+                name="message"
+                rows={4}
+                value={values.message}
+                onChange={(event) => updateField('message', event.target.value)}
+                stroke={errors.message ? 'var(--danger)' : undefined}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'message-error' : undefined}
+              />
+              {errors.message && (
+                <p id="message-error" className="field__error" role="alert">
+                  {errors.message}
+                </p>
+              )}
+            </div>
+
+            <DrawablyButton
+              type="submit"
+              variant="solid"
+              state={status === 'sending' ? 'loading' : 'idle'}
+              disabled={status === 'sending'}
             >
-              <span>{link.label}</span>
-              <span className="contact-links__value">{link.value} ↗</span>
-            </a>
-          </li>
-        ))}
-      </DrawablyList>
+              {status === 'sending' ? (
+                <>
+                  <span className="spinner" aria-hidden="true" /> Sending…
+                </>
+              ) : (
+                'Send message'
+              )}
+            </DrawablyButton>
+          </form>
 
+          <DrawablyList className="contact-links" marker="dash">
+            {links.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target={link.href.startsWith('http') ? '_blank' : undefined}
+                  rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  <span>{link.label}</span>
+                  <span className="contact-links__value">{link.value} ↗</span>
+                </a>
+              </li>
+            ))}
+          </DrawablyList>
+        </div>
+      </div>
     </section>
   );
 }
