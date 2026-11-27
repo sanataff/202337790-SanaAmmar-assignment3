@@ -832,6 +832,39 @@
 }
 
 /* --- Reading list ------------------------------------------------------ */
+.books__headline {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 22px);
+  min-width: 0;
+}
+
+/* The little book opens as the section scrolls in. */
+.reading-art {
+  display: block;
+  flex: none;
+  width: clamp(66px, 8vw, 108px);
+  transform: translateY(-3px);
+}
+
+.reading-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  /* Matches the reception desk: paper and ink stay fixed, the accent
+     follows the theme. */
+  --reading-paper: #ffffff;
+  --reading-surface: #ece5fb;
+  --reading-ink: #0b0b0b;
+  --reading-accent: #5b21b6;
+}
+
+:root[data-theme="dark"] .reading-art svg {
+  --reading-accent: #8b5cf6;
+}
+
 .books__intro {
   max-width: 62ch;
   margin-bottom: 24px;

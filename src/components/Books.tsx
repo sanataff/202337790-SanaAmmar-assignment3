@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   DrawablyBadge,
   DrawablyButton,
@@ -9,6 +9,7 @@ import {
 import { BOOK_STATUS_LABELS, type Book, type BookStatus } from '../lib/books';
 import { useBooks } from '../hooks/useBooks';
 import MaskedText from './MaskedText';
+import ReadingArt from './ReadingArt';
 import Reveal from './Reveal';
 
 type BookFilter = 'all' | BookStatus;
@@ -89,9 +90,31 @@ function BooksSkeleton() {
 }
 
 export default function Books() {
-  const { status, books, error, reload } = useBooks();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [shouldLoadBooks, setShouldLoadBooks] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  );
+  const { status, books, error, reload } = useBooks(shouldLoadBooks);
   const [filter, setFilter] = useState<BookFilter>('all');
   const [showAllBooks, setShowAllBooks] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadBooks(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '700px 0px' },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   const counts = useMemo(() => {
     const next: Record<BookStatus, number> = {
@@ -123,11 +146,14 @@ export default function Books() {
     : 'Live from Notion';
 
   return (
-    <section id="reading" className="section books">
+    <section ref={sectionRef} id="reading" className="section books">
       <div className="section__head">
-        <h2 className="section__title">
-          <MaskedText>Reading</MaskedText>
-        </h2>
+        <div className="books__headline">
+          <h2 className="section__title">
+            <MaskedText>Reading</MaskedText>
+          </h2>
+          <ReadingArt />
+        </div>
         <DrawablyBadge className="section__meta" aria-live="polite">
           {countLabel}
         </DrawablyBadge>
