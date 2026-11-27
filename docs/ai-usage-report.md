@@ -11,7 +11,7 @@
 | --- | --- |
 | OpenCode AI coding agent (DeepSeek V4.1 Flash Free) and copilot | Planning, code generation, debugging, documentation and verification support |
 
-I used the OpenCode agent as a pair-programming and review assistant in three
+I used the OpenCode agent as a pair-programming and review assistant in four
 connected stages:
 
 - **Planning:** I asked it to audit the existing React portfolio and turn the
@@ -21,6 +21,11 @@ connected stages:
   integration that I had started in `netlify/functions/books.mjs`. It helped me
   understand the current Notion SDK, design the server-side data mapping, add
   the Reading section, and debug the real API errors I hit.
+- **Design and visual polish:** I used it to extend the hand-drawn visual
+  language with the opening-book and handshake illustrations, a visitor-aware
+  homepage order, and a shared typography and spacing system. I reviewed the
+  generated SVG and CSS at several viewport sizes, in both themes, and with
+  reduced motion enabled.
 - **Documentation and quality checks:** It helped me draft the README and
   technical documentation sections for the Notion integration, and I used it to
   review the final code and test results.
@@ -41,6 +46,9 @@ not match the installed packages or the assignment requirements.
 - It helped me build the complete reading-list flow — server-side function,
   runtime validation, loading and error states, filtering, responsive styles
   and documentation — in a consistent style.
+- It helped me turn the site's hand-drawn style into responsive SVG motion (the
+  opening book and the handshake) and replace ad-hoc type sizes with one
+  consistent scale.
 
 
 
@@ -58,6 +66,10 @@ not match the installed packages or the assignment requirements.
 - The database contains personal notes and quotes. I deliberately excluded those
   fields from the API response and only returned the information shown on the
   page.
+- The illustrations and larger type needed real viewport testing. I checked
+  1440, 1024, 768, 390 and 320 px, both themes, and the reduced-motion path,
+  then corrected wrapping and spacing issues such as the impact grid and the
+  tablet timeline.
 
 ## 3. Learning Outcomes
 
@@ -67,6 +79,11 @@ not match the installed packages or the assignment requirements.
   rather than in client-side code.
 - I improved my understanding of ESM/CommonJS interop in Node.js and Netlify
   Functions.
+- I learned how to keep decorative SVG hidden from assistive technology, tie
+  scroll progress to `requestAnimationFrame`, and provide a reduced-motion
+  fallback.
+- I learned to use CSS custom properties for a shared type and spacing system,
+  instead of repeating one-off values.
 - I practised a better AI workflow: break the work into small steps, review each
   output, test the real behaviour, and keep the final code understandable enough
   to explain without the AI.
@@ -79,7 +96,8 @@ not match the installed packages or the assignment requirements.
 - I chose to implement the Notion Book List instead of the GitHub option first
   proposed in the specification, because I already had a real book database.
 - I kept the existing design constraints: no gradients, no shadows, and
-  hand-drawn `drawably` controls.
+  hand-drawn `drawably` controls, and checked the generated illustrations and
+  CSS at multiple widths, in both themes, and with reduced motion enabled.
 - I limited the API response to title, author, category, status, rating and date.
   Notes and quotes from the private database are not sent to the browser.
 
@@ -98,10 +116,12 @@ not match the installed packages or the assignment requirements.
 | `C07` | (Copilot SDK in VS Code) | 2026-11-20 | Refine the timeline curve, purple styling, and text density | `src/components/Experience.tsx`, `src/App.css`, `docs/technical-documentation.md` | Reworked the connector as an organic, softly wobbling purple SVG thread with a pale violet underlay and crisp milestone dots. Shortened each experience to one concise summary while retaining the role, organization, and date. |
 | `C08` |  (Copilot SDK in VS Code) | 2026-11-20 | Reduce image and font asset transfer on initial page load | `public/kaustposter-preview-480.avif`, `public/wids-2025-poster-preview-480.avif`, `public/kaustposter-preview-480.webp`, `public/wids-2025-poster-preview-480.webp`, `public/kaustposter-preview.avif`, `public/wids-2025-poster-preview.avif`, `public/kaustposter-preview.webp`, `public/wids-2025-poster-preview.webp`, `src/components/Research.tsx`, `index.html`, `src/index.css`, `README.md`, `docs/spec-assignment-3.md`, `docs/technical-documentation.md` | Added responsive 480px/960px poster variants, serving AVIF where supported and WebP otherwise; 480px previews are about 25/37 KB AVIF or 46/44 KB WebP. Kept full-resolution PNGs only for explicit full-poster links, lazy-loaded previews, and removed external Google Fonts requests in favor of the system font stack. Updated the asset inventory and build-size documentation. Verified with lint, typecheck, and production build. |
 | `C09` |  (Copilot SDK in VS Code) | 2026-11-20 | Remove non-critical work from the initial request and scroll paths | `src/components/Books.tsx`, `src/hooks/useBooks.ts`, `src/components/WordsReveal.tsx`, `docs/technical-documentation.md` | Deferred the Notion books request until the Reading section is within 700 px of view; added request cancellation and explicit error handling. Replaced scroll-time geometry polling for About text with a one-time IntersectionObserver reveal. Verified with lint, typecheck, and production build. |
-
-add illustration --> open code 
-
-add portfolio restructionring based on the visitor type -- >opencode 
+| `C10` | OpenCode (DeepSeek V4.1 Flash Free) | 2026-11-20 | Reorder the homepage by visitor type and add the audience switcher | `src/App.tsx`, `src/components/AudienceSwitcher.tsx`, `src/components/Header.tsx`, `src/components/Projects.tsx`, `src/components/Experience.tsx`, `src/components/Research.tsx`, `src/data/visitorTypes.ts`, `src/App.css` | Added recruiter, researcher, fellow-student, and browsing modes with explicit section orders; added the accessible `aria-pressed` switcher and live ordering note in the hero; persisted the choice under `portfolio-audience`; and changed the Projects heading to “Side projects & code” for students. Checked all four orderings, the persisted choice after reload, and the existing keyboard and responsive states; lint, typecheck, and production build passed. |
+| `C11` | OpenCode (DeepSeek V4.1 Flash Free) | 2026-11-20 | Add the hand-drawn reception-desk hero illustration | `src/components/ReceptionDesk.tsx`, `src/App.css` | Created an ink-on-paper reception desk with a receptionist, counter, bell, guest book, and visitor badge; tied the bell and gesture animations to the selected visitor type and kept the drawing directly on the page paper with no background panel. Checked the hero illustration at desktop and mobile widths and in both themes. |
+| `C12` | OpenCode (DeepSeek V4.1 Flash Free) | 2026-11-27 | Rework Contact with a handshake illustration and two-column layout | `src/components/Contact.tsx`, `src/components/CollaborationArt.tsx`, `src/App.css` | Rebuilt Contact as a two-column pitch/illustration/body grid and added the hand-drawn handshake with violet cuffs, no background panel, no smiley, and no sparkles, plus a gentle float-and-squeeze animation. Retained the validated form and contact links and stacked the layout on mobile. Checked 1440, 1024, 768, 390 and 320 px layouts, with light and dark theme checks; lint, typecheck, and production build passed. |
+| `C13` | OpenCode (DeepSeek V4.1 Flash Free) | 2026-11-27 | Add the scroll-driven opening-book illustration to Reading | `src/components/ReadingArt.tsx`, `src/components/Books.tsx`, `src/App.css` | Created the inline SVG book beside the Reading headline; the two halves spread from the spine as the section scrolls (0.3→1), the page lines fade in after 25%, and the book closes again on the way up. Added a fully open static state for reduced motion, a responsive 72–112 px size, and a paper/lavender/ink palette with a violet ribbon for light and dark themes. Verified desktop and mobile widths, both themes, the reduced-motion path, lint, typecheck, and production build. |
+| `C14` | OpenCode (DeepSeek V4.1 Flash Free) | 2026-11-27 | Site-wide typography and spacing pass | `src/index.css`, `src/App.css` | Added shared type and 4 px spacing scales; raised body copy to 17 px, set a 13 px meta floor, and scaled display type up to a 96 px hero, 64 px section titles, 88 px contact title, and 192 px footer. Normalized section padding (64–128 px), heading margins, row padding, and form/footer gaps; enlarged badges and labels and strengthened label contrast. Corrected the impact grid to three columns, added timeline gutters, moved the vertical timeline rule to the single-column layout, and made the mobile top bar two rows. Verified 1440, 1024, 768, 390 and 320 px with light and dark theme checks and no horizontal overflow; lint, typecheck, and production build passed. |
+| `A02` | OpenCode (DeepSeek V4.1 Flash Free) | 2026-11-27 | Record the visitor-mode, illustration, and typography work in the AI usage report | `docs/ai-usage-report.md` | Added the missing dated log entries, replaced the draft notes with the completed rows, and updated the narrative to cover the design and visual-polish use case. Kept the declaration, existing entries, and evidence references intact. |
 
 
 
