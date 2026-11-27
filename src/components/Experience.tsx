@@ -1,4 +1,4 @@
-import { DrawablyButton } from 'drawably/react';
+import { DrawablyButton, DrawablyDivider } from 'drawably/react';
 import MaskedText from './MaskedText';
 
 const CV_URL =
@@ -112,14 +112,23 @@ export default function Experience() {
 
       <div className="experience-impact">
         <h3 className="experience__subhead">Impact at a glance</h3>
+        <DrawablyDivider className="experience-impact__rule" stroke="#8b5cf6" aria-hidden="true" />
         <ul className="experience-impact__list">
-          {impact.map((item) => (
+          {impact.map((item, index) => (
             <li className="experience-impact__item" key={item.value}>
               <strong>{item.value}</strong>
               <span>{item.label}</span>
+              {index < impact.length - 1 && (
+                <DrawablyDivider
+                  className="experience-impact__divider"
+                  stroke="#8b5cf6"
+                  aria-hidden="true"
+                />
+              )}
             </li>
           ))}
         </ul>
+        <DrawablyDivider className="experience-impact__rule" stroke="#8b5cf6" aria-hidden="true" />
         <p className="experience__education">
           BSc Computer Science · King Fahd University of Petroleum and Minerals
           <span>2023 – 2027</span>
