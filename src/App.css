@@ -23,9 +23,9 @@
   font-size: var(--text-xs);
 }
 
-.drawably-list {
+/* .drawably-list {
   --drawably-stroke: #8B5CF6;
-}
+} */
 
 /* The library ships an 18px tab gap; the page rhythm uses 24px. */
 .filters .drawably-tabs,
