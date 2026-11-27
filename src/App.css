@@ -1544,13 +1544,18 @@
   }
 
   .experience-timeline {
+    z-index: 1;
     grid-template-columns: 1fr;
-    gap: var(--space-xl);
+    gap: var(--space-2xl);
     padding-left: 29px;
   }
 
   .experience-timeline__item {
     padding-right: 0;
+  }
+
+  .experience-timeline__item > :not(.experience-timeline__node) {
+    padding-left: var(--space-md);
   }
 
   .experience-timeline__node {
@@ -1561,10 +1566,23 @@
     position: absolute;
     top: 0;
     bottom: 0;
+    left: 5px;
+    display: block;
+    width: 11px;
+    border-radius: 999px;
+    background: #e9d5ff;
+    content: '';
+  }
+
+  .experience-timeline-wrap::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
     left: 9px;
     display: block;
-    width: 1px;
-    background: var(--border-strong);
+    width: 3px;
+    border-radius: 999px;
+    background: #8b5cf6;
     content: '';
   }
 
@@ -1572,13 +1590,18 @@
     grid-template-columns: 1fr;
   }
 
+  .experience-impact {
+    margin-top: var(--space-5xl);
+  }
+
   .experience-impact__item {
-    padding: 20px 0;
+    padding: var(--space-lg) 0;
   }
 
   .experience-impact__item + .experience-impact__item {
     padding-left: 0;
     border-left: 0;
+    margin-left: 20px;
     border-top: 1px solid var(--border);
   }
 
