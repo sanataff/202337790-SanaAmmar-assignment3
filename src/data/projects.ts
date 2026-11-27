@@ -32,13 +32,13 @@ export const projects: Project[] = [
   {
     id: 'tathkera',
     title: 'Tathkera App',
-    summary: 'A ticket-booking app for events and travel in the region.',
+    summary: 'A quran memorization app to help mmuslims memorize quran using spaced repition',
     details:
       'Led the product design and shipped the mobile client with animations and a Firebase backend. Focused on a fast checkout flow and clear seat selection.',
     stack: ['React Native', 'Expo', 'Reanimated', 'Firebase'],
     category: 'Mobile',
     url: 'https://apps.apple.com/sa/app/tathkera/id6754595321',
-    year: 2024,
+    year: 2026,
     featured: true,
   },
   {
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     stack: ['Next.js', 'Figma', 'Tailwind CSS'],
     category: 'Web',
     url: 'https://intrverse.com/',
-    year: 2024,
+    year: 2025,
     featured: true,
   },
   {
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     stack: ['Next.js', 'Figma', 'Product Design'],
     category: 'Web',
     url: 'https://bysana.vercel.app/projects/interverse-dashboard',
-    year: 2024,
+    year: 2025,
     featured: true,
   },
   {
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     stack: ['Figma'],
     category: 'Design',
     url: 'https://www.figma.com/design/S7vjP45p9KnZbkJErahjUs/Untitled?node-id=0-1&t=sWmRziPLWUvBhzpL-1',
-    year: 2023,
+    year: 2025,
     featured: false,
   },
 ];
