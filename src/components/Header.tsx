@@ -32,6 +32,7 @@ type HeaderProps = {
 export default function Header({ visitorType, onVisitorTypeChange }: HeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const [greeting, setGreeting] = useState(() => greetingFor(new Date()));
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const id = window.setInterval(() => setGreeting(greetingFor(new Date())), 60_000);
@@ -45,10 +46,35 @@ export default function Header({ visitorType, onVisitorTypeChange }: HeaderProps
          Sana Ammar
         </a>
 
-        <ul className="nav-links">
+        <DrawablyButton
+          className={`topbar__menu${menuOpen ? ' is-open' : ''}`}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation-links"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="topbar__menu-icon" aria-hidden="true">
+            <span className="topbar__menu-line topbar__menu-line--top" />
+            <span className="topbar__menu-line topbar__menu-line--middle" />
+            <span className="topbar__menu-line topbar__menu-line--bottom" />
+          </span>
+        </DrawablyButton>
+
+        <ul
+          className={`nav-links${menuOpen ? ' is-open' : ''}`}
+          id="primary-navigation-links"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && menuOpen) {
+              setMenuOpen(false);
+              event.currentTarget.parentElement
+                ?.querySelector<HTMLButtonElement>('.topbar__menu')
+                ?.focus();
+            }
+          }}
+        >
           {sections.map((section) => (
             <li key={section.id}>
-              <a href={`#${section.id}`}>
+              <a href={`#${section.id}`} onClick={() => setMenuOpen(false)}>
                 <DrawablyUnderline>{section.label}</DrawablyUnderline>
               </a>
             </li>
