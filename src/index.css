@@ -38,6 +38,36 @@
   --dur-slow: 500ms;
   --dur-reveal: 800ms;
 
+  /* Type scale — the largest comfortable setting for each role, so the page
+     reads as one editorial system rather than a set of one-off sizes. */
+  --text-2xs: 0.75rem;      /* 12px — tracked micro labels */
+  --text-xs: 0.8125rem;     /* 13px — mono meta, badges */
+  --text-sm: 0.875rem;      /* 14px — small print */
+  --text-md: 0.9375rem;     /* 15px — secondary copy */
+  --text-base: 1.0625rem;   /* 17px — body */
+  --text-lg: 1.125rem;      /* 18px — ledes, contact links */
+  --text-xl: clamp(1.25rem, 1.6vw, 1.5rem);        /* 20–24px */
+  --text-2xl: clamp(1.5rem, 2.4vw, 2rem);          /* 24–32px */
+  --text-3xl: clamp(2rem, 3.2vw, 2.5rem);          /* 32–40px */
+  --text-4xl: clamp(2.5rem, 5vw, 4rem);            /* 40–64px */
+  --text-display: clamp(3rem, 6.8vw, 6rem);        /* 48–96px */
+  --text-contact: clamp(2.75rem, 7.8vw, 5.5rem);   /* 44–88px */
+  --text-footer: clamp(3rem, 15vw, 12rem);         /* 48–192px */
+
+  /* Spacing — one 4px-based rhythm shared by every section. */
+  --space-2xs: 0.25rem;     /* 4px */
+  --space-xs: 0.5rem;       /* 8px */
+  --space-sm: 0.75rem;      /* 12px */
+  --space-md: 1rem;         /* 16px */
+  --space-lg: 1.5rem;       /* 24px */
+  --space-xl: 2rem;         /* 32px */
+  --space-2xl: 2.5rem;      /* 40px */
+  --space-3xl: 3rem;        /* 48px */
+  --space-4xl: 4rem;        /* 64px */
+  --space-5xl: 6rem;        /* 96px */
+  --space-6xl: 8rem;        /* 128px */
+  --section-space: clamp(var(--space-4xl), 9vw, var(--space-6xl));
+
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
@@ -79,8 +109,8 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: var(--text-base);
+  line-height: 1.65;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
